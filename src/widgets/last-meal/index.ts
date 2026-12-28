@@ -1,0 +1,1 @@
+export { LastMealCard } from './LastMealCard'

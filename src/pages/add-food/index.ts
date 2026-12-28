@@ -1,0 +1,1 @@
+export { AddFoodPage as default } from './AddFoodPage'

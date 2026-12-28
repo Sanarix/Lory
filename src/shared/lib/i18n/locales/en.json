@@ -1,0 +1,13 @@
+{
+  "dashboard": {
+    "greeting": "Good afternoon, {{name}}.",
+    "subtitle": "Here's where your nutrition and weight stand today."
+  },
+  "nav": {
+    "overview": "Overview",
+    "diary": "Diary",
+    "progress": "Progress",
+    "profile": "Profile",
+    "addFood": "Add food"
+  }
+}

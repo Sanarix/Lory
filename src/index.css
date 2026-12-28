@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "./app/styles/tokens.css";
+
+@theme {
+  --color-bg-page: var(--bg-page);
+  --color-bg-brand: var(--bg-brand);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-error: var(--error);
+  --color-error-soft: var(--error-soft);
+}
+
+/* react-day-picker — тема Lory */
+.lory-daypicker {
+  --rdp-accent-color: #B8431F;
+  --rdp-accent-background-color: #F3DDD3;
+  --rdp-day_button-border-radius: 8px;
+  --rdp-day_button-height: 32px;
+  --rdp-day_button-width: 32px;
+  --rdp-selected-font-weight: 600;
+  --rdp-background-color: #FFFFFF;
+  --rdp-outline: none !important;
+  --rdp-outline-selected: none !important;
+  --rdp-selected-border: none !important;
+  color: #2B2420;
+  font-size: 13px;
+}
+
+/* Стрелки навигации */
+.lory-daypicker .rdp-chevron {
+  fill: #B8431F;
+}
+
+/* Заголовок месяца */
+.lory-daypicker .rdp-month_caption {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 16px;
+  color: #2B2420;
+}
+
+/* Дни недели */
+.lory-daypicker .rdp-weekday {
+  color: #6B5A4E;
+  font-weight: 500;
+}
+
+/* Базовая кнопка дня — без любых рамок и теней */
+.lory-daypicker .rdp-day_button,
+.lory-daypicker .rdp-day_button:focus,
+.lory-daypicker .rdp-day_button:focus-visible,
+.lory-daypicker .rdp-day_button:active {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Выбранные дни (single и range start/end) */
+.lory-daypicker .rdp-selected,
+.lory-daypicker .rdp-selected .rdp-day_button,
+.lory-daypicker .rdp-range_start,
+.lory-daypicker .rdp-range_start .rdp-day_button,
+.lory-daypicker .rdp-range_end,
+.lory-daypicker .rdp-range_end .rdp-day_button {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: #B8431F !important;
+  color: #FFFFFF !important;
+  border-radius: 8px;
+}
+
+/* Середина диапазона */
+.lory-daypicker .rdp-range_middle,
+.lory-daypicker .rdp-range_middle .rdp-day_button {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: #F3DDD3 !important;
+  color: #2B2420 !important;
+  border-radius: 8px;
+}
+
+/* Сегодня */
+.lory-daypicker .rdp-today .rdp-day_button {
+  font-weight: 700;
+}
+
+/* Кнопки навигации без синего фокуса */
+.lory-daypicker .rdp-chevron,
+.lory-daypicker button:focus,
+.lory-daypicker button:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}

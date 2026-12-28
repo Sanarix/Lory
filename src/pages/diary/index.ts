@@ -1,0 +1,1 @@
+export { FoodDiaryPage as default } from './FoodDiaryPage'
