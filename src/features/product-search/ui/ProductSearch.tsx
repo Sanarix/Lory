@@ -11,7 +11,7 @@ interface ProductSearchProps {
   onCreate?: (query: string) => void
 }
 
-export function ProductSearch({ onSelect, onCreate }: ProductSearchProps) {
+export function ProductSearch({ onSelect  }: ProductSearchProps) {
   const [query, setQuery] = useState('')
   const [debounced, setDebounced] = useState('')
 
