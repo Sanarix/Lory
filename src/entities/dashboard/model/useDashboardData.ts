@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { useDailySummary, useRangeSummary, useMeals } from '@/entities/meal'
 import { useAuthStore } from '@/entities/user'
 import { useLatestWeight } from '@/entities/weight'
+import { useWeights } from '@/entities/weight'
 
 function todayISO() {
   const d = new Date()
@@ -24,6 +25,7 @@ function shiftDate(date: string, days: number): string {
 export interface DashboardDay {
   label: string
   calories: number
+  weightKg: number | null
 }
 
 export function useDashboardData(date = todayISO()) {
@@ -35,12 +37,22 @@ export function useDashboardData(date = todayISO()) {
   const rangeSummary = useRangeSummary(from, date)
   const meals = useMeals({ date })
   const latestWeight = useLatestWeight()
+  const weightsQuery = useWeights({ from, to: date, limit: 100 })
 
-  const weeklyDays: DashboardDay[] = useMemo(() => {
+  const weeklyDays = useMemo(() => {
     const perDay = rangeSummary.data?.perDay ?? []
-    const map = new Map(perDay.map((d) => [d.date, d.calories]))
-
-    const days: DashboardDay[] = []
+    const calorieMap = new Map(
+      perDay.map((d) => [String(d.date).slice(0, 10), Number(d.calories) || 0]),
+    )
+  
+    const weightMap = new Map(
+      (weightsQuery.data?.items ?? []).map((w) => [
+        String(w.date).slice(0, 10),
+        Number(w.weightKg),
+      ]),
+    )
+  
+    const days = []
     for (let i = 6; i >= 0; i--) {
       const d = shiftDate(date, -i)
       const dt = new Date(`${d}T00:00:00`)
@@ -48,10 +60,15 @@ export function useDashboardData(date = todayISO()) {
         weekday: 'short',
         day: 'numeric',
       })
-      days.push({ label, calories: map.get(d) ?? 0 })
+      const calories =
+        calorieMap.get(d) ??
+        (d === date ? Number(dailySummary.data?.calories) || 0 : 0)
+      const weightKg = weightMap.get(d) ?? null
+  
+      days.push({ label, calories, weightKg })
     }
     return days
-  }, [rangeSummary.data, date])
+  }, [rangeSummary.data, dailySummary.data, weightsQuery.data, date])
 
   const entries = meals.data?.items ?? []
   const lastMeal = entries.length > 0 ? entries[entries.length - 1] : null
@@ -65,21 +82,24 @@ export function useDashboardData(date = todayISO()) {
 
   return {
     isLoading:
-      dailySummary.isPending ||
-      rangeSummary.isPending ||
-      meals.isPending ||
-      latestWeight.isPending,
-    isError:
-      dailySummary.isError ||
-      rangeSummary.isError ||
-      meals.isError ||
-      latestWeight.isError,
-    refetch: () => {
-      dailySummary.refetch()
-      rangeSummary.refetch()
-      meals.refetch()
-      latestWeight.refetch()
-    },
+    dailySummary.isPending ||
+    rangeSummary.isPending ||
+    meals.isPending ||
+    latestWeight.isPending ||
+    weightsQuery.isPending,
+  isError:
+    dailySummary.isError ||
+    rangeSummary.isError ||
+    meals.isError ||
+    latestWeight.isError ||
+    weightsQuery.isError,
+  refetch: () => {
+    dailySummary.refetch()
+    rangeSummary.refetch()
+    meals.refetch()
+    latestWeight.refetch()
+    weightsQuery.refetch()
+  },
     caloriesToday,
     calorieGoal,
     protein: dailySummary.data?.protein ?? 0,

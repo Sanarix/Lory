@@ -70,6 +70,7 @@ export function DashboardPage() {
             <WeeklyTrendsChart
               days={data.weeklyDays}
               calorieGoal={data.calorieGoal}
+              goalWeightKg={data.goalWeightKg}
             />
           </section>
 
