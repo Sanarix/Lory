@@ -34,6 +34,8 @@ export const router = createBrowserRouter([
         children: [
           { path: '/login', element: withSuspense(<LoginPage />) },
           { path: '/register', element: withSuspense(<RegisterPage />) },
+          { path: '/forgot-password', element: withSuspense(<ForgotPasswordPage />) },
+              { path: '/reset-password', element: withSuspense(<ResetPasswordPage />) },
         ],
       },
     ],
@@ -57,8 +59,6 @@ export const router = createBrowserRouter([
               { path: '/profile', element: withSuspense(<ProfilePage />) },
               { path: '/progress', element: withSuspense(<ProgressPage />) },
               { path: '/weight', element: withSuspense(<WeightEntryPage />) },
-              { path: '/forgot-password', element: withSuspense(<ForgotPasswordPage />) },
-              { path: '/reset-password', element: withSuspense(<ResetPasswordPage />) },
               { path: '*', element: withSuspense(<NotFoundPage />) },
             ],
           },
