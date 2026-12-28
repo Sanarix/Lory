@@ -1,3 +1,5 @@
 export { useLogin } from './api/useLogin'
 export { useRegister } from './api/useRegister'
 export { useLogout } from './api/useLogout'
+export { useForgotPassword } from './api/useForgotPassword'
+export { useResetPassword } from './api/useResetPassword'

@@ -18,6 +18,8 @@ const ProfilePage = lazy(() => import('@/pages/profile'))
 const ProgressPage = lazy(() => import('@/pages/progress'))
 const WeightEntryPage = lazy(() => import('@/pages/weight'))
 const NotFoundPage = lazy(() => import('@/pages/not-found'))
+const ForgotPasswordPage = lazy(() => import('@/pages/forgot-password'))
+const ResetPasswordPage = lazy(() => import('@/pages/reset-password'))
 
 const withSuspense = (node: React.ReactNode) => {
   return <Suspense fallback={<PageLoader />}>{node}</Suspense>
@@ -55,6 +57,8 @@ export const router = createBrowserRouter([
               { path: '/profile', element: withSuspense(<ProfilePage />) },
               { path: '/progress', element: withSuspense(<ProgressPage />) },
               { path: '/weight', element: withSuspense(<WeightEntryPage />) },
+              { path: '/forgot-password', element: withSuspense(<ForgotPasswordPage />) },
+              { path: '/reset-password', element: withSuspense(<ResetPasswordPage />) },
               { path: '*', element: withSuspense(<NotFoundPage />) },
             ],
           },

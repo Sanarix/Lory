@@ -89,3 +89,12 @@ export interface UpdateWeightPayload {
   weightKg?: number
   note?: string
 }
+
+export interface ForgotPasswordPayload {
+  email: string
+}
+
+export interface ResetPasswordPayload {
+  token: string
+  newPassword: string
+}
