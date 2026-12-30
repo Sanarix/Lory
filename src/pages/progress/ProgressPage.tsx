@@ -150,7 +150,7 @@ export function ProgressPage() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <section className="rounded-2xl border border-border bg-surface p-5">
+            <section className="min-w-0 rounded-2xl border border-border bg-surface p-5">
               <h2 className="font-serif text-xl">Weight trend</h2>
               <p className="mb-3 text-xs text-text-secondary">
                 kg · {from} — {to}
@@ -158,7 +158,7 @@ export function ProgressPage() {
               <WeightTrendChart data={weightSeries} />
             </section>
 
-            <section className="rounded-2xl border border-border bg-surface p-5">
+            <section className="min-w-0 rounded-2xl border border-border bg-surface p-5">
               <h2 className="font-serif text-xl">Calorie intake</h2>
               <p className="mb-3 text-xs text-text-secondary">
                 kcal / day · goal{' '}

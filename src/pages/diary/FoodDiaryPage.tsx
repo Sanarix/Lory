@@ -26,7 +26,7 @@ function formatDisplayDate(date: string): string {
 export function FoodDiaryPage() {
   const navigate = useNavigate()
   const params = useParams<{ date?: string }>()
-  const [searchParams, setSearchParams] = useSearchParams()
+  const [searchParams] = useSearchParams()
 
   const dayDate = params.date ?? todayISO()
   const from = searchParams.get('from') ?? ''
@@ -74,12 +74,10 @@ export function FoodDiaryPage() {
           from={isRange ? from : dayDate}
           to={isRange ? to : dayDate}
           onSelectDay={(next) => {
-            setSearchParams({})
             navigate(`/diary/${next}`)
           }}
           onSelectRange={(nextFrom, nextTo) => {
-            setSearchParams({ from: nextFrom, to: nextTo })
-            navigate('/diary')
+            navigate(`/diary?from=${nextFrom}&to=${nextTo}`)
           }}
         />
           <button

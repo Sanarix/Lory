@@ -40,47 +40,58 @@ export function WeightTrendChart({ data }: WeightTrendChartProps) {
     weightKg: p.weightKg,
   }))
 
+  const minWidth = Math.max(560, chartData.length * 28)
+
   return (
-    <div className="h-64 w-full">
-      <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={chartData} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-          <CartesianGrid stroke={COLOR_BORDER} vertical={false} />
-          <XAxis
-            dataKey="label"
-            tickLine={false}
-            axisLine={false}
-            tick={{ fontSize: 10, fill: COLOR_TEXT }}
-            dy={8}
-            interval="preserveStartEnd"
-          />
-          <YAxis
-            tickLine={false}
-            axisLine={false}
-            tick={{ fontSize: 10, fill: COLOR_TEXT }}
-            width={40}
-            domain={['dataMin - 0.3', 'dataMax + 0.3']}
-            tickFormatter={(v) => Number(v).toFixed(1)}
-          />
-          <Tooltip
-            contentStyle={{
-              borderRadius: 12,
-              border: `1px solid ${COLOR_BORDER}`,
-              background: '#FFFFFF',
-              fontSize: 12,
-            }}
-            formatter={(value) => [`${Number(value).toFixed(1)} kg`, 'Weight']}
-          />
-          <Line
-            type="monotone"
-            dataKey="weightKg"
-            stroke={COLOR_LINE}
-            strokeWidth={2}
-            dot={{ r: 3, fill: '#FFFFFF', stroke: COLOR_LINE, strokeWidth: 2 }}
-            activeDot={{ r: 5 }}
-            isAnimationActive={false}
-          />
-        </LineChart>
-      </ResponsiveContainer>
+    <div className="w-full overflow-x-auto outline-none [-webkit-tap-highlight-color:transparent]">
+      <div className="h-64" style={{ minWidth }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart
+            data={chartData}
+            margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
+          >
+            <CartesianGrid stroke={COLOR_BORDER} vertical={false} />
+            <XAxis
+              dataKey="label"
+              tickLine={false}
+              axisLine={false}
+              tick={{ fontSize: 10, fill: COLOR_TEXT }}
+              dy={8}
+              interval="preserveStartEnd"
+            />
+            <YAxis
+              tickLine={false}
+              axisLine={false}
+              tick={{ fontSize: 10, fill: COLOR_TEXT }}
+              width={40}
+              domain={[
+                (dataMin: number) => Math.floor(dataMin) - 1,
+                (dataMax: number) => Math.ceil(dataMax) + 1,
+              ]}
+              tickFormatter={(v) => Number(v).toFixed(1)}
+            />
+            <Tooltip
+              cursor={false}
+              contentStyle={{
+                borderRadius: 12,
+                border: `1px solid ${COLOR_BORDER}`,
+                background: '#FFFFFF',
+                fontSize: 12,
+              }}
+              formatter={(value) => [`${Number(value).toFixed(1)} kg`, 'Weight']}
+            />
+            <Line
+              type="monotone"
+              dataKey="weightKg"
+              stroke={COLOR_LINE}
+              strokeWidth={2}
+              dot={{ r: 3, fill: '#FFFFFF', stroke: COLOR_LINE, strokeWidth: 2 }}
+              activeDot={{ r: 5 }}
+              isAnimationActive={false}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
     </div>
   )
 }

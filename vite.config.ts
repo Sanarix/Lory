@@ -12,6 +12,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png'],
       manifest: {
+        id: '/dashboard',
         name: 'Lory — Food Journal',
         short_name: 'Lory',
         description: 'Weight and calorie tracking app',
@@ -28,6 +29,21 @@ export default defineConfig({
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
+          },
+        ],
+        screenshots: [
+          {
+            src: '/screenshots/desktop.png',
+            sizes: '1280x584',
+            type: 'image/png',
+            form_factor: 'wide',
+            label: 'Lory dashboard on desktop',
+          },
+          {
+            src: '/screenshots/mobile.png',
+            sizes: '707x1596',
+            type: 'image/png',
+            label: 'Lory dashboard on mobile',
           },
         ],
       },
@@ -47,6 +63,47 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react',
+              test: /[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/,
+              priority: 30,
+            },
+            {
+              name: 'query',
+              test: /[\\/]node_modules[\\/]@tanstack[\\/]/,
+              priority: 25,
+            },
+            {
+              name: 'charts',
+              test: /[\\/]node_modules[\\/](recharts|d3-.*|victory-.*)[\\/]/,
+              priority: 20,
+            },
+            {
+              name: 'motion',
+              test: /[\\/]node_modules[\\/](motion|framer-motion)[\\/]/,
+              priority: 15,
+            },
+            {
+              name: 'daypicker',
+              test: /[\\/]node_modules[\\/]react-day-picker[\\/]/,
+              priority: 10,
+            },
+            {
+              name: 'vendor',
+              test: /[\\/]node_modules[\\/]/,
+              priority: 5,
+              maxSize: 400000,
+            },
+          ],
+        },
+      },
+    },
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

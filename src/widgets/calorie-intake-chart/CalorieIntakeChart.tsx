@@ -31,7 +31,10 @@ function formatDay(date: string): string {
   return d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' })
 }
 
-export function CalorieIntakeChart({ data, calorieGoal }: CalorieIntakeChartProps) {
+export function CalorieIntakeChart({
+  data,
+  calorieGoal,
+}: CalorieIntakeChartProps) {
   if (data.length === 0) {
     return (
       <div className="flex h-64 items-center justify-center text-sm text-text-secondary">
@@ -46,6 +49,8 @@ export function CalorieIntakeChart({ data, calorieGoal }: CalorieIntakeChartProp
   }))
   const lastIndex = chartData.length - 1
 
+  const minWidth = Math.min(Math.max(560, chartData.length * 28), 2400)
+
   const renderBarShape = (props: BarShapeProps) => {
     const { index, ...rest } = props
     return (
@@ -57,56 +62,61 @@ export function CalorieIntakeChart({ data, calorieGoal }: CalorieIntakeChartProp
   }
 
   return (
-    <div className="h-64 w-full">
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={chartData} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-          <CartesianGrid stroke={COLOR_BORDER} vertical={false} />
-          <XAxis
-            dataKey="label"
-            tickLine={false}
-            axisLine={false}
-            tick={{ fontSize: 10, fill: COLOR_TEXT }}
-            dy={8}
-            interval="preserveStartEnd"
-          />
-          <YAxis
-            tickLine={false}
-            axisLine={false}
-            tick={{ fontSize: 10, fill: COLOR_TEXT }}
-            width={44}
-            domain={[0, (dataMax: number) => Math.ceil(dataMax / 800) * 800]}
-            tickFormatter={(v) => Number(v).toLocaleString('en-US')}
-          />
-          <Tooltip
-            cursor={{ fill: '#F3EDE8' }}
-            contentStyle={{
-              borderRadius: 12,
-              border: `1px solid ${COLOR_BORDER}`,
-              background: '#FFFFFF',
-              fontSize: 12,
-            }}
-            formatter={(value) => [
-              `${Number(value).toLocaleString('en-US')} kcal`,
-              'Calories',
-            ]}
-          />
-          {typeof calorieGoal === 'number' && calorieGoal > 0 && (
-            <ReferenceLine
-              y={calorieGoal}
-              stroke={COLOR_BAR_LAST}
-              strokeDasharray="4 4"
-              strokeWidth={1.5}
+    <div className="w-full overflow-x-auto outline-none [-webkit-tap-highlight-color:transparent]">
+      <div className="h-64" style={{ minWidth }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart
+            data={chartData}
+            margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
+          >
+            <CartesianGrid stroke={COLOR_BORDER} vertical={false} />
+            <XAxis
+              dataKey="label"
+              tickLine={false}
+              axisLine={false}
+              tick={{ fontSize: 10, fill: COLOR_TEXT }}
+              dy={8}
+              interval="preserveStartEnd"
             />
-          )}
-          <Bar
-            dataKey="calories"
-            radius={[4, 4, 0, 0]}
-            maxBarSize={22}
-            isAnimationActive={false}
-            shape={renderBarShape}
-          />
-        </BarChart>
-      </ResponsiveContainer>
+            <YAxis
+              tickLine={false}
+              axisLine={false}
+              tick={{ fontSize: 10, fill: COLOR_TEXT }}
+              width={44}
+              domain={[0, (dataMax: number) => Math.ceil(dataMax / 800) * 800]}
+              tickFormatter={(v) => Number(v).toLocaleString('en-US')}
+            />
+            <Tooltip
+              cursor={false}
+              contentStyle={{
+                borderRadius: 12,
+                border: `1px solid ${COLOR_BORDER}`,
+                background: '#FFFFFF',
+                fontSize: 12,
+              }}
+              formatter={(value) => [
+                `${Number(value).toLocaleString('en-US')} kcal`,
+                'Calories',
+              ]}
+            />
+            {typeof calorieGoal === 'number' && calorieGoal > 0 && (
+              <ReferenceLine
+                y={calorieGoal}
+                stroke={COLOR_BAR_LAST}
+                strokeDasharray="4 4"
+                strokeWidth={1.5}
+              />
+            )}
+            <Bar
+              dataKey="calories"
+              radius={[4, 4, 0, 0]}
+              maxBarSize={22}
+              isAnimationActive={false}
+              shape={renderBarShape}
+            />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
     </div>
   )
 }

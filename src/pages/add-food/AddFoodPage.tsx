@@ -6,6 +6,7 @@ import { useDeleteDish, useUpdateDish } from '@/features/dish'
 import { LogMealModal } from '@/features/log-meal'
 import { ProductSearch } from '@/features/product-search'
 import type { Dish, Product } from '@/shared/types/domain'
+import { AnimatePresence, motion } from 'motion/react'
 
 type Tab = 'dishes' | 'products'
 
@@ -19,6 +20,7 @@ export function AddFoodPage() {
   const [page, setPage] = useState(1)
   const [query, setQuery] = useState('')
   const [logTarget, setLogTarget] = useState<LogTarget | null>(null)
+  const [pendingDelete, setPendingDelete] = useState<Dish | null>(null)
 
   const { data, isPending, isError, refetch } = useDishes(page, 12)
   const updateDish = useUpdateDish()
@@ -193,7 +195,7 @@ export function AddFoodPage() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => deleteDish.mutate(dish.id)}
+                      onClick={() => setPendingDelete(dish)}
                       className="rounded-lg border border-border px-3 py-2 text-sm text-text-secondary hover:text-error"
                       aria-label="Delete dish"
                     >
@@ -242,6 +244,58 @@ export function AddFoodPage() {
       {logTarget && (
         <LogMealModal target={logTarget} onClose={() => setLogTarget(null)} />
       )}
+      <AnimatePresence>
+        {pendingDelete && (
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) setPendingDelete(null)
+            }}
+          >
+            <motion.div
+              className="w-full max-w-sm rounded-2xl border border-border bg-surface p-5"
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              onMouseDown={(e) => e.stopPropagation()}
+            >
+              <h2 className="font-serif text-xl">Delete dish?</h2>
+              <p className="mt-2 text-sm text-text-secondary">
+                “{pendingDelete.name}” will be removed from your saved dishes. This
+                cannot be undone.
+              </p>
+
+              <div className="mt-5 flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPendingDelete(null)}
+                  className="rounded-lg border border-border px-4 py-2 text-sm"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    deleteDish.mutate(pendingDelete.id, {
+                      onSuccess: () => setPendingDelete(null),
+                    })
+                  }}
+                  disabled={deleteDish.isPending}
+                  className="rounded-lg bg-error px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
+                >
+                  {deleteDish.isPending ? 'Deleting…' : 'Delete'}
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
+    
   )
 }
