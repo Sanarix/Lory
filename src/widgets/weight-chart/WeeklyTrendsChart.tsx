@@ -88,122 +88,126 @@ export function WeeklyTrendsChart({
         )}
       </div>
 
-      <div className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart
-            data={days}
-            margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
-          >
-            <CartesianGrid stroke={COLOR_BORDER} vertical={false} />
+      <div className="w-full overflow-x-auto outline-none [-webkit-tap-highlight-color:transparent]">
+        <div className="h-64 min-w-[560px]">
+          <ResponsiveContainer width="100%" height="100%">
+            <ComposedChart
+              data={days}
+              margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
+            >
+              <CartesianGrid stroke={COLOR_BORDER} vertical={false} />
 
-            <XAxis
-              dataKey="label"
-              tickLine={false}
-              axisLine={false}
-              tick={{ fontSize: 10, fill: COLOR_TEXT }}
-              dy={8}
-              interval={0}
-              minTickGap={0}
-              tickFormatter={(value: string) => value.split(' ').pop() ?? value}
-            />
-
-            <YAxis
-              yAxisId="calories"
-              orientation="left"
-              tickLine={false}
-              axisLine={false}
-              tick={{ fontSize: 10, fill: COLOR_TEXT }}
-              width={48}
-              domain={[0, (dataMax: number) => Math.ceil(dataMax / 800) * 800]}
-              tickFormatter={(v) => Number(v).toLocaleString('en-US')}
-            />
-
-            {hasWeight && (
-              <YAxis
-                yAxisId="weight"
-                orientation="right"
+              <XAxis
+                dataKey="label"
                 tickLine={false}
                 axisLine={false}
                 tick={{ fontSize: 10, fill: COLOR_TEXT }}
-                width={40}
-                domain={[wDomainMin, wDomainMax]}
-                ticks={weightTicks}
-                tickFormatter={(v) => Number(v).toFixed(0)}
-              />
-            )}
-
-            <Tooltip
-              cursor={{ fill: '#F3EDE8' }}
-              contentStyle={{
-                borderRadius: 12,
-                border: `1px solid ${COLOR_BORDER}`,
-                background: '#FFFFFF',
-                fontSize: 12,
-              }}
-              labelStyle={{ color: '#2B2420', fontWeight: 600 }}
-              formatter={(value, name) => {
-                if (name === 'calories') {
-                  return [
-                    `${Number(value).toLocaleString('en-US')} kcal`,
-                    'Calories',
-                  ]
+                dy={8}
+                interval={0}
+                minTickGap={0}
+                tickFormatter={(value: string) =>
+                  value.split(' ').pop() ?? value
                 }
-                return [`${Number(value).toFixed(1)} kg`, 'Weight']
-              }}
-            />
+              />
 
-            {typeof calorieGoal === 'number' && calorieGoal > 0 && (
-              <ReferenceLine
+              <YAxis
                 yAxisId="calories"
-                y={calorieGoal}
-                stroke={COLOR_BAR_LAST}
-                strokeDasharray="4 4"
-                strokeWidth={1.5}
+                orientation="left"
+                tickLine={false}
+                axisLine={false}
+                tick={{ fontSize: 10, fill: COLOR_TEXT }}
+                width={48}
+                domain={[0, (dataMax: number) => Math.ceil(dataMax / 800) * 800]}
+                tickFormatter={(v) => Number(v).toLocaleString('en-US')}
               />
-            )}
 
-            {showWeightGoal && (
-              <ReferenceLine
-                yAxisId="weight"
-                y={goalWeightKg as number}
-                stroke={COLOR_WEIGHT}
-                strokeDasharray="4 4"
-                strokeWidth={1.5}
-              />
-            )}
+              {hasWeight && (
+                <YAxis
+                  yAxisId="weight"
+                  orientation="right"
+                  tickLine={false}
+                  axisLine={false}
+                  tick={{ fontSize: 10, fill: COLOR_TEXT }}
+                  width={40}
+                  domain={[wDomainMin, wDomainMax]}
+                  ticks={weightTicks}
+                  tickFormatter={(v) => Number(v).toFixed(0)}
+                />
+              )}
 
-            <Bar
-              yAxisId="calories"
-              dataKey="calories"
-              name="calories"
-              radius={[4, 4, 0, 0]}
-              maxBarSize={22}
-              isAnimationActive={false}
-              shape={renderBarShape}
-            />
-
-            {hasWeight && (
-              <Line
-                yAxisId="weight"
-                type="monotone"
-                dataKey="weightKg"
-                name="weightKg"
-                stroke={COLOR_WEIGHT}
-                strokeWidth={2}
-                strokeLinecap="round"
-                connectNulls
-                dot={{
-                  r: 3,
-                  fill: '#FFFFFF',
-                  stroke: COLOR_WEIGHT,
-                  strokeWidth: 2,
+              <Tooltip
+                cursor={false}
+                contentStyle={{
+                  borderRadius: 12,
+                  border: `1px solid ${COLOR_BORDER}`,
+                  background: '#FFFFFF',
+                  fontSize: 12,
                 }}
-                activeDot={{ r: 5 }}
-                isAnimationActive={false}
+                labelStyle={{ color: '#2B2420', fontWeight: 600 }}
+                formatter={(value, name) => {
+                  if (name === 'calories') {
+                    return [
+                      `${Number(value).toLocaleString('en-US')} kcal`,
+                      'Calories',
+                    ]
+                  }
+                  return [`${Number(value).toFixed(1)} kg`, 'Weight']
+                }}
               />
-            )}
-          </ComposedChart>
-        </ResponsiveContainer>
+
+              {typeof calorieGoal === 'number' && calorieGoal > 0 && (
+                <ReferenceLine
+                  yAxisId="calories"
+                  y={calorieGoal}
+                  stroke={COLOR_BAR_LAST}
+                  strokeDasharray="4 4"
+                  strokeWidth={1.5}
+                />
+              )}
+
+              {showWeightGoal && (
+                <ReferenceLine
+                  yAxisId="weight"
+                  y={goalWeightKg as number}
+                  stroke={COLOR_WEIGHT}
+                  strokeDasharray="4 4"
+                  strokeWidth={1.5}
+                />
+              )}
+
+              <Bar
+                yAxisId="calories"
+                dataKey="calories"
+                name="calories"
+                radius={[4, 4, 0, 0]}
+                maxBarSize={22}
+                isAnimationActive={false}
+                shape={renderBarShape}
+              />
+
+              {hasWeight && (
+                <Line
+                  yAxisId="weight"
+                  type="monotone"
+                  dataKey="weightKg"
+                  name="weightKg"
+                  stroke={COLOR_WEIGHT}
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  connectNulls
+                  dot={{
+                    r: 3,
+                    fill: '#FFFFFF',
+                    stroke: COLOR_WEIGHT,
+                    strokeWidth: 2,
+                  }}
+                  activeDot={{ r: 5 }}
+                  isAnimationActive={false}
+                />
+              )}
+            </ComposedChart>
+          </ResponsiveContainer>
+        </div>
       </div>
     </div>
   )

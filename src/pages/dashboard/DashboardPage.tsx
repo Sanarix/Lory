@@ -59,8 +59,8 @@ export function DashboardPage() {
       />
 
       <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-        <div className="space-y-6">
-          <section className="rounded-2xl border border-border bg-surface p-5">
+        <div className="min-w-0 space-y-6">
+        <section className="min-w-0 rounded-2xl border border-border bg-surface p-5">
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h2 className="font-serif text-xl">Weekly trends</h2>

@@ -100,3 +100,16 @@
   outline: none !important;
   box-shadow: none !important;
 }
+
+.recharts-wrapper,
+.recharts-surface,
+.recharts-wrapper svg,
+.recharts-wrapper *:focus,
+.recharts-wrapper *:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.recharts-wrapper {
+  -webkit-tap-highlight-color: transparent;
+}
